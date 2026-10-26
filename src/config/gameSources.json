@@ -1,0 +1,172 @@
+{
+  "_readme": "Official artwork for each game. For Steam games only `steam` (the Steam app id) really matters: before every dev/build, scripts/fetch-game-art.mjs asks Steam for the CURRENT image URLs (Steam moves them now and then) and saves small WebP copies in public/games/. The cover/banner/logo URLs below are only a fallback. To add a game: add an entry with a unique slug + its Steam app id (the number in store.steampowered.com/app/<id>), then run `npm run fetch:art`.",
+  "games": [
+    {
+      "slug": "minecraft",
+      "match": "minecraft",
+      "cover": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Hero-Image_Vanilla_Standard_1200x675.jpg",
+      "coverFromBanner": true,
+      "banner": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Hero-Image_Vanilla_Standard_1200x675.jpg",
+      "logo": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg",
+      "youtube": "Rla3FUlxJdE",
+      "genre": "Sandbox · Survival",
+      "developer": "Mojang Studios",
+      "color": "#5BBF3A"
+    },
+    {
+      "slug": "gta-v",
+      "match": "gta|grand theft auto",
+      "steam": 271590,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/logo.png",
+      "youtube": "QkkoHAzjnUs",
+      "genre": "Open world · Action",
+      "developer": "Rockstar Games",
+      "color": "#7CC35A"
+    },
+    {
+      "slug": "forza-horizon-6",
+      "match": "forza horizon 6",
+      "steam": 2483190,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/library_hero.jpg",
+      "coverFromBanner": true,
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/library_hero.jpg",
+      "youtube": "c6O5J-8dz90",
+      "genre": "Open-world racing",
+      "developer": "Playground Games",
+      "color": "#FF4F7A"
+    },
+    {
+      "slug": "forza-horizon-5",
+      "match": "forza horizon",
+      "steam": 1551360,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/logo.png",
+      "youtube": "7pEjhaBjlj0",
+      "genre": "Open-world racing",
+      "developer": "Playground Games",
+      "color": "#FF4FA3"
+    },
+    {
+      "slug": "counter-strike-2",
+      "match": "counter|cs ?2|cs:?go",
+      "steam": 730,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/logo.png",
+      "youtube": "c80dVYcL69E",
+      "genre": "Tactical shooter",
+      "developer": "Valve",
+      "color": "#F2A93B"
+    },
+    {
+      "slug": "valorant",
+      "match": "valorant",
+      "cover": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-48f2c552ddca4947b6f103d5b8c70aa7",
+      "coverFromBanner": true,
+      "banner": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-48f2c552ddca4947b6f103d5b8c70aa7",
+      "youtube": "6nKzziP2lxw",
+      "genre": "Tactical hero shooter",
+      "developer": "Riot Games",
+      "color": "#FF4655"
+    },
+    {
+      "slug": "pubg",
+      "match": "pubg|battlegrounds",
+      "steam": 578080,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/logo.png",
+      "youtube": "OUeQjwzSbc4",
+      "genre": "Battle royale",
+      "developer": "KRAFTON",
+      "color": "#F2A900"
+    },
+    {
+      "slug": "euro-truck-simulator-2",
+      "match": "euro truck",
+      "steam": 227300,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/logo.png",
+      "youtube": "Ggho_N4M_MM",
+      "genre": "Driving simulator",
+      "developer": "SCS Software",
+      "color": "#3FA9F5"
+    },
+    {
+      "slug": "marvels-spider-man",
+      "match": "spider",
+      "steam": 1817070,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/logo.png",
+      "youtube": "zFzcIC-AAcE",
+      "genre": "Action adventure",
+      "developer": "Insomniac Games",
+      "color": "#E23636"
+    },
+    {
+      "slug": "god-of-war",
+      "match": "god of war",
+      "steam": 1593500,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/logo.png",
+      "youtube": "snoXnOo63xQ",
+      "genre": "Action adventure",
+      "developer": "Santa Monica Studio",
+      "color": "#C8A25A"
+    },
+    {
+      "slug": "wwe-2k25",
+      "match": "wwe|2k2",
+      "steam": 2878960,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/logo.png",
+      "youtube": "vvx8Vj2hk0k",
+      "genre": "Wrestling",
+      "developer": "Visual Concepts / 2K",
+      "color": "#E9C46A"
+    },
+    {
+      "slug": "tekken-8",
+      "match": "tekken",
+      "steam": 1778820,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/logo.png",
+      "youtube": "vu8RQkKt8AU",
+      "genre": "3D fighting",
+      "developer": "Bandai Namco",
+      "color": "#FF5A1F"
+    },
+    {
+      "slug": "mortal-kombat",
+      "match": "mortal kombat",
+      "steam": 1971870,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/logo.png",
+      "youtube": "DvwrtR9SeYM",
+      "genre": "Fighting",
+      "developer": "NetherRealm Studios",
+      "color": "#F4B400"
+    },
+    {
+      "slug": "ea-sports-fc",
+      "match": "\\bfc\\b|fifa",
+      "steam": 2669320,
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/library_600x900.jpg",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/library_hero.jpg",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/logo.png",
+      "youtube": "Paz2CGvBgxE",
+      "genre": "Football",
+      "developer": "EA Sports",
+      "color": "#00E676"
+    }
+  ]
+}

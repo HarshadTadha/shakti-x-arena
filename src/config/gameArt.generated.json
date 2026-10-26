@@ -1,0 +1,158 @@
+{
+  "minecraft": {
+    "cover": "e910775c",
+    "thumb": "6172bafc",
+    "banner": "881d7199",
+    "hero": "65d45686",
+    "logo": "3bb4ada5"
+  },
+  "gta-v": {
+    "cover": "f2350462",
+    "thumb": "38d6b730",
+    "banner": "d67b5cc3",
+    "hero": "b0316781",
+    "logo": "a838efa1",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900_2x.jpg?t=1765387725",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/hero_capsule.jpg?t=1765387725",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_hero_2x.jpg?t=1765387725"
+    }
+  },
+  "forza-horizon-6": {
+    "cover": "8c82bdd8",
+    "thumb": "7514e2e5",
+    "banner": "692d5d01",
+    "hero": "794394c5",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/711e39803402def82a90e1f31578c64744f952f3/library_capsule_2x.jpg?t=1791312088",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/a8d9a9785db2f9485390a92ec5cdbfc07ab36eaa/hero_capsule_alt_assets_5_2x.jpg?t=1791312088",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/3eeb9970d8a8b6634d114b43e0edba78a7ee1eb6/library_hero_2x.jpg?t=1791312088"
+    }
+  },
+  "forza-horizon-5": {
+    "cover": "2ebe2c56",
+    "thumb": "5c11b2e2",
+    "banner": "3ee09934",
+    "hero": "e1e3cdbf",
+    "logo": "3ad67fb5",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/library_600x900_2x.jpg?t=1788546569",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/hero_capsule.jpg?t=1788546569",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/library_hero_2x.jpg?t=1788546569"
+    }
+  },
+  "counter-strike-2": {
+    "cover": "b4a95d7b",
+    "thumb": "28375022",
+    "banner": "53535dd2",
+    "hero": "155c2ec7",
+    "logo": "cac8c127",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_600x900_2x.jpg?t=1789251637",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/6fa459ed6388e8d5a8fd96cdb6ba60acd5210481/hero_capsule_2x.jpg?t=1789251637",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero_2x.jpg?t=1789251637"
+    }
+  },
+  "valorant": {
+    "cover": "3624fd33",
+    "thumb": "6ad285ba",
+    "banner": "55c2a76b",
+    "hero": "e6629fcc"
+  },
+  "euro-truck-simulator-2": {
+    "cover": "b29eec7e",
+    "thumb": "339c0ae7",
+    "banner": "2d4f3165",
+    "hero": "bd95524c",
+    "logo": "8adc5766",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_600x900_2x.jpg?t=1791702263",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/fd597725b8cf2046f5fd7b788bdfc37d97ff40ac/hero_capsule_alt_assets_8_2x.jpg?t=1791702263",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_hero_2x.jpg?t=1791702263"
+    }
+  },
+  "pubg": {
+    "cover": "8da222f2",
+    "thumb": "13bbb38b",
+    "banner": "964738c4",
+    "hero": "79acdd78",
+    "logo": "b89affbf",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/36a1a274b3a7870e475ea1e110e58db8a0803c41/library_600x900_2x.jpg?t=1786493086",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/bdf06fda158573f5dd1b996c373356fba9cfa926/hero_capsule_2x.jpg?t=1786493086",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/a14b88ee69f55d5354d3efc1f725eddf40650869/library_hero_2x.jpg?t=1786493086"
+    }
+  },
+  "marvels-spider-man": {
+    "cover": "8f880f0d",
+    "thumb": "1880eac2",
+    "banner": "ac9b9338",
+    "hero": "e63520c0",
+    "logo": "6325566d",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900_2x.jpg?t=1787838689",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/hero_capsule.jpg?t=1787838689",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_hero_2x.jpg?t=1787838689"
+    }
+  },
+  "god-of-war": {
+    "cover": "3c643002",
+    "thumb": "f6ad90e2",
+    "banner": "8ebb7b3b",
+    "hero": "263af8d6",
+    "logo": "cf4df246",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900_2x.jpg?t=1763059412",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/hero_capsule.jpg?t=1763059412",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_hero_2x.jpg?t=1763059412"
+    }
+  },
+  "wwe-2k25": {
+    "cover": "5741fccc",
+    "thumb": "6d5a1f97",
+    "banner": "b2fb3471",
+    "hero": "1728ebfb",
+    "logo": "102a867a",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/7f4285aa9050df6846d070664c28e620e8b1b1ed/library_600x900_2x.jpg?t=1770054352",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/39342d8bf22918ccce06508fa9b2dcee5650bbe5/hero_capsule_2x.jpg?t=1770054352",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2878960/25b951ebf553d3b76d1b93a648dfaf5c8046cd61/library_hero_2x.jpg?t=1770054352"
+    }
+  },
+  "tekken-8": {
+    "cover": "fc69fd35",
+    "thumb": "4b49782e",
+    "banner": "280f268b",
+    "hero": "4eef2448",
+    "logo": "5a3b1962",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_600x900_2x.jpg?t=1787180720",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/hero_capsule.jpg?t=1787180720",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_hero_2x.jpg?t=1787180720"
+    }
+  },
+  "mortal-kombat": {
+    "cover": "9c57e303",
+    "thumb": "bdce1299",
+    "banner": "ce3dd25f",
+    "hero": "627a2499",
+    "logo": "8db2cfbe",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/library_600x900_2x.jpg?t=1778795130",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/hero_capsule.jpg?t=1778795130",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971870/library_hero_2x.jpg?t=1778795130"
+    }
+  },
+  "ea-sports-fc": {
+    "cover": "5b8ce942",
+    "thumb": "9133bea8",
+    "banner": "dc4fa130",
+    "hero": "08f0c078",
+    "logo": "d3bdd29e",
+    "src": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/c5ddf022ee6adee9aa6a6a6e8cb9e1c8b8490022/library_600x900_2x.jpg?t=1788548615",
+      "coverWide": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/9155f6ba62e2f9ca2772c81cea78c9b3657ad8db/hero_capsule_2x.jpg?t=1788548615",
+      "banner": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/bcda7f94f7d2ce21e91d3571c7d42a1053fbf0d0/library_hero_2x.jpg?t=1788548615"
+    }
+  }
+}
