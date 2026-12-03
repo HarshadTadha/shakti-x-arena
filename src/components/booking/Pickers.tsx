@@ -7,12 +7,14 @@ import { zoneMeta } from '../../lib/zoneMeta'
 import { ZoneIcon } from '../ui/Icons'
 import { GameCover } from '../ui/GameImage'
 import { addDays, formatINR, formatTime, istToday } from '../../lib/format'
+import { zonePrice } from '../../lib/pricing'
 
-export function ZonePicker({ zones, value, onChange }: { zones: Zone[]; value: string | null; onChange: (id: string) => void }) {
+export function ZonePicker({ zones, games = [], value, onChange }: { zones: Zone[]; games?: Game[]; value: string | null; onChange: (id: string) => void }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {zones.map((z) => {
         const m = zoneMeta(z)
+        const p = zonePrice(z, games)
         const active = value === z.id
         return (
           <motion.button
@@ -35,7 +37,8 @@ export function ZonePicker({ zones, value, onChange }: { zones: Zone[]; value: s
               <span className="mt-0.5 block text-xs text-mute">{m.tagline}</span>
             </span>
             <span className="text-right">
-              <span className="block font-display text-lg font-black text-white">{formatINR(z.price_per_hour)}</span>
+              {p.varies && <span className="block text-[10px] uppercase tracking-wider text-mute">from</span>}
+              <span className="block font-display text-lg font-black text-white">{p.min === null ? '—' : formatINR(p.min)}</span>
               <span className="block text-[10px] uppercase tracking-wider text-mute">/hour</span>
             </span>
           </motion.button>
@@ -45,9 +48,24 @@ export function ZonePicker({ zones, value, onChange }: { zones: Zone[]; value: s
   )
 }
 
-export function GamePicker({ games, value, onChange }: { games: Game[]; value: string | null; onChange: (id: string | null) => void }) {
+export function GamePicker({
+  games,
+  value,
+  onChange,
+  allowNone = true,
+  priceOf,
+}: {
+  games: Game[]
+  value: string | null
+  onChange: (id: string | null) => void
+  /** false when the zone has no price of its own, so a game must be picked */
+  allowNone?: boolean
+  /** show a price tag on each game (used when prices differ between games) */
+  priceOf?: (g: Game) => number | null
+}) {
   return (
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+      {allowNone && (
       <button
         type="button"
         onClick={() => onChange(null)}
@@ -60,8 +78,10 @@ export function GamePicker({ games, value, onChange }: { games: Game[]; value: s
         <span className="font-display text-xs font-bold uppercase tracking-wider text-white">No preference</span>
         <span className="text-[11px] text-mute">Decide at the arena</span>
       </button>
+      )}
       {games.map((g) => {
         const active = value === g.id
+        const price = priceOf?.(g)
         return (
           <button
             type="button"
@@ -77,6 +97,11 @@ export function GamePicker({ games, value, onChange }: { games: Game[]; value: s
             <span className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-3 font-display text-[11px] font-bold uppercase leading-tight tracking-wide text-white">{g.name}</span>
             {active && <span className="absolute right-2 top-2 h-3 w-3 rounded-full bg-cyan shadow-[0_0_12px_#00F0FF]" />}
+            {priceOf && (
+              <span className="absolute left-2 top-2 rounded-full border border-white/15 bg-void/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
+                {price == null ? '—' : `${formatINR(price)}/hr`}
+              </span>
+            )}
           </button>
         )
       })}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { useSiteData } from '../../lib/SiteData'
+import { gameRate } from '../../lib/pricing'
 import { gameMedia } from '../../config/gameMedia'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { formatINR } from '../../lib/format'
@@ -99,7 +100,7 @@ export function FeaturedGames({ className }: { className?: string }) {
                 <p className="mt-3 hidden text-sm leading-relaxed text-ink/80 sm:block md:text-base">{g.description}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link to={`/book?zone=${g.zone_id}&game=${g.id}`} className="btn-neon">
-                    <Zap size={15} /> Book to play {zone && `· ${formatINR(zone.price_per_hour)}/hr`}
+                    <Zap size={15} /> Book to play {gameRate(g, zone) !== null && `· ${formatINR(gameRate(g, zone))}/hr`}
                   </Link>
                   {gm?.youtube && (
                     <button onClick={() => setTrailer(true)} className="btn-ghost !bg-void/50 backdrop-blur">

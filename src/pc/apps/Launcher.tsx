@@ -10,6 +10,7 @@ import { formatINR } from '../../lib/format'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { ZoneIcon } from '../../components/ui/Icons'
 import { useSiteData } from '../../lib/SiteData'
+import { gameRate, zonePrice, zonePriceLabel } from '../../lib/pricing'
 
 type View = { page: 'home' } | { page: 'library' } | { page: 'zones' } | { page: 'game'; id: string }
 
@@ -326,7 +327,7 @@ function LibraryView({ games, q, onOpen, onPlay }: { games: PcGame[]; q: string;
 
 /* ───────── Zones ───────── */
 function ZonesView({ games, onOpen }: { games: PcGame[]; onOpen: (g: PcGame) => void }) {
-  const { zones } = useSiteData()
+  const { zones, games: allGames } = useSiteData()
   const { open } = usePc()
   return (
     <div className="space-y-6 p-4 md:p-6">
@@ -342,7 +343,8 @@ function ZonesView({ games, onOpen }: { games: PcGame[]; onOpen: (g: PcGame) => 
               <div className="mr-auto">
                 <p className="font-bold text-white">{z.name}</p>
                 <p className="text-xs text-mute">
-                  {formatINR(z.price_per_hour)}/hour · {list.length} games
+                  {zonePrice(z, allGames).min !== null && `${zonePriceLabel(zonePrice(z, allGames))}/hour · `}
+                  {list.length} games
                 </p>
               </div>
               <button onClick={() => open('browser', { props: { path: `book?zone=${z.id}` } })} className="flex items-center gap-1.5 rounded-lg bg-cyan px-3 py-2 text-xs font-bold text-black">
@@ -428,7 +430,7 @@ function GameView({ game, onPlay }: { game?: PcGame; onPlay: (g: PcGame) => void
             { k: 'Genre', v: gm?.genre ?? '—', i: <Star size={14} /> },
             { k: 'Developer', v: gm?.developer ?? '—', i: <Users size={14} /> },
             { k: 'Zone', v: z?.name ?? '—', i: <MapPin size={14} /> },
-            { k: 'Price at arena', v: z ? `${formatINR(z.price_per_hour)} / hour` : '—', i: <Clock size={14} /> },
+            { k: 'Price at arena', v: gameRate(game, z) !== null ? `${formatINR(gameRate(game, z))} / hour` : '—', i: <Clock size={14} /> },
           ].map((r) => (
             <div key={r.k} className="flex items-center justify-between gap-3 rounded-lg bg-white/[0.04] px-3 py-2.5">
               <span className="flex items-center gap-2 text-mute">

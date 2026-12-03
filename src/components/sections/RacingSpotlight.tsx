@@ -8,8 +8,8 @@ import { Icon3D } from '../ui/Kit'
 import { SmartImage } from '../ui/SmartImage'
 import { media } from '../../config/media'
 import { useSiteData } from '../../lib/SiteData'
+import { zonePrice, zonePriceLabel } from '../../lib/pricing'
 import { zoneMeta } from '../../lib/zoneMeta'
-import { formatINR } from '../../lib/format'
 
 const STEPS = [
   { icon: <Vibrate size={26} />, title: 'Dual-motor force feedback', text: 'Feel grip loss, kerbs and road texture fight back through the rim.' },
@@ -23,8 +23,9 @@ export function RacingSpotlight() {
   const root = useRef<HTMLElement>(null)
   const progress = useRef(0)
   const [step, setStep] = useState(0)
-  const { zones } = useSiteData()
+  const { zones, games } = useSiteData()
   const racing = zones.find((z) => zoneMeta(z).kind === 'racing')
+  const racingPrice = racing ? zonePrice(racing, games) : null
 
   // CSS sticky + scroll progress: no JS pinning, so it can never overlap neighbouring sections
   const { scrollYProgress } = useScroll({ target: root, offset: ['start start', 'end end'] })
@@ -73,7 +74,7 @@ export function RacingSpotlight() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to={racing ? `/book?zone=${racing.id}` : '/book'} className="btn-neon">
-                <Zap size={16} /> Book the rig {racing && `· ${formatINR(racing.price_per_hour)}/hr`}
+                <Zap size={16} /> Book the rig {racingPrice && racingPrice.min !== null && `· ${zonePriceLabel(racingPrice)}/hr`}
               </Link>
               <Link to={racing ? `/zones/${racing.slug}` : '/zones'} className="btn-ghost">
                 Zone details

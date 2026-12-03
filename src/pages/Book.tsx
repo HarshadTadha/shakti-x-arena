@@ -10,6 +10,7 @@ import { DatePicker, GamePicker, SeatStepper, SlotPicker, ZonePicker } from '../
 import { formatDate, formatINR, formatTime, friendlyError, isValidIndianMobile, istToday, normalisePhone, slotHours } from '../lib/format'
 import type { SlotAvailability } from '../lib/types'
 import { zoneMeta } from '../lib/zoneMeta'
+import { gameRate, zonePrice } from '../lib/pricing'
 import { ZoneIcon, WhatsAppIcon } from '../components/ui/Icons'
 import { waLink } from '../config/site'
 import { LogoMark } from '../components/ui/Logo'
@@ -80,14 +81,18 @@ export default function Book() {
   }, [liveSlot, slot, loading, seats])
 
   const hours = slot ? slotHours(slot.start_time, slot.end_time) : 0
-  const total = zone ? Number(zone.price_per_hour) * hours * seats : 0
+  // Game price overrides the zone price. A zone with no price of its own needs a game to be chosen.
+  const rate = zone ? gameRate(game, zone) : null
+  const needsGame = !!zone && zone.price_per_hour == null
+  const pricesVary = !!zone && zonePrice(zone, zoneGames).varies
+  const total = rate !== null ? rate * hours * seats : 0
 
   const nameOk = name.trim().length >= 2
   const phoneOk = isValidIndianMobile(phone)
   const emailOk = !email.trim() || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())
   const detailsOk = nameOk && phoneOk && emailOk && seats >= 1 && seats <= seatsLeft
 
-  const canNext = [!!zone, true, !!date, !!liveSlot && seatsLeft > 0, detailsOk, true][step]
+  const canNext = [!!zone, rate !== null, !!date, !!liveSlot && seatsLeft > 0, detailsOk, true][step]
 
   const go = (s: number) => {
     setError(null)
@@ -230,13 +235,18 @@ export default function Book() {
                 >
                   {step === 0 && (
                     <Step title="Choose your zone" sub="Price is per seat, per hour.">
-                      <ZonePicker zones={zones} value={zoneId} onChange={pickZone} />
+                      <ZonePicker zones={zones} games={games} value={zoneId} onChange={pickZone} />
                     </Step>
                   )}
                   {step === 1 && (
-                    <Step title="Preferred game" sub="Optional — tell us what you want to play and we’ll have it loaded.">
+                    <Step
+                      title={needsGame ? 'Choose your game' : 'Preferred game'}
+                      sub={needsGame ? 'Prices in this zone depend on the game you play.' : pricesVary ? 'Optional — some games have their own price, shown on each card.' : 'Optional — tell us what you want to play and we’ll have it loaded.'}
+                    >
                       {zoneGames.length ? (
-                        <GamePicker games={zoneGames} value={gameId} onChange={setGameId} />
+                        <GamePicker games={zoneGames} value={gameId} onChange={setGameId} allowNone={!needsGame} priceOf={pricesVary || needsGame ? (g) => gameRate(g, zone) : undefined} />
+                      ) : needsGame ? (
+                        <p className="text-mute">Pricing for this zone isn’t set up yet — please WhatsApp us at {contact.phone} to book.</p>
                       ) : (
                         <p className="text-mute">No specific games listed for this zone — you can choose at the arena.</p>
                       )}
@@ -355,7 +365,7 @@ export default function Book() {
                     go(step + 1)
                   }}
                 >
-                  {step === 1 && !gameId ? 'Skip' : 'Continue'} <ArrowRight size={16} />
+                  {step === 1 && !gameId && !needsGame ? 'Skip' : 'Continue'} <ArrowRight size={16} />
                 </button>
               ) : (
                 <button type="button" className="btn-neon" onClick={() => submit()} disabled={submitting || backendDown || !liveSlot}>
@@ -391,9 +401,9 @@ export default function Book() {
                   <span className="text-mute">Total</span>
                   <span className="font-display text-2xl font-black text-white">{formatINR(total)}</span>
                 </div>
-                {zone && slot && (
+                {zone && slot && rate !== null && (
                   <p className="text-right text-[11px] text-mute">
-                    {formatINR(zone.price_per_hour)}/hr × {hours} hr × {seats} seat{seats > 1 ? 's' : ''}
+                    {formatINR(rate)}/hr × {hours} hr × {seats} seat{seats > 1 ? 's' : ''}
                   </p>
                 )}
               </div>

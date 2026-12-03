@@ -2,11 +2,11 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useSiteData } from '../../lib/SiteData'
+import { zonePrice, zonePriceLabel } from '../../lib/pricing'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { SectionHeading, Reveal, Tilt } from '../ui/Motion'
 import { SmartImage } from '../ui/SmartImage'
 import { ZoneIcon } from '../ui/Icons'
-import { formatINR } from '../../lib/format'
 
 export function Zones() {
   const { zones, games } = useSiteData()
@@ -58,7 +58,7 @@ export function Zones() {
                       <ZoneIcon kind={m.kind} size={28} />
                     </span>
                     <div className="text-right">
-                      <p className="font-[family-name:var(--font-tech)] text-2xl font-black text-white">{formatINR(z.price_per_hour)}</p>
+                      <p className="font-[family-name:var(--font-tech)] text-2xl font-black text-white">{zonePriceLabel(zonePrice(z, zGames), '—')}</p>
                       <p className="text-[10px] uppercase tracking-[0.2em] text-mute">per hour</p>
                     </div>
                   </div>

@@ -5,7 +5,8 @@ export interface Zone {
   slug: string
   name: string
   description: string | null
-  price_per_hour: number
+  /** Default hourly price per seat. Optional — when null, every game in the zone must carry its own price. */
+  price_per_hour: number | null
   image_url: string | null
   active: boolean
   sort_order: number
@@ -18,8 +19,30 @@ export interface Game {
   name: string
   description: string | null
   image_url: string | null
+  /** Price override. null = use the zone's price. */
+  price_per_hour?: number | null
   active: boolean
   created_at?: string
+}
+
+export type PromoFrequency = 'once' | 'daily' | 'every_visit'
+
+/** Popup banner / poster shown to visitors when they open the website. */
+export interface Promotion {
+  id: string
+  title: string
+  show_title: boolean
+  content: string | null
+  image_url: string | null
+  link_url: string | null
+  link_label: string | null
+  starts_at: string
+  expires_at: string
+  frequency: PromoFrequency
+  active: boolean
+  sort_order: number
+  created_at?: string
+  updated_at?: string
 }
 
 export interface Slot {

@@ -13,6 +13,7 @@ const SlotsPage = lazy(() => import('./pages/SlotsPage'))
 const BookingsPage = lazy(() => import('./pages/BookingsPage'))
 const ManualBooking = lazy(() => import('./pages/ManualBooking'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const PromotionsPage = lazy(() => import('./pages/PromotionsPage'))
 
 function Protected({ children }: { children: React.ReactNode }) {
   const { session, isAdmin, loading } = useAuth()
@@ -60,6 +61,7 @@ export default function AdminApp() {
             {[
               ['zones', <ZonesPage key="z" />],
               ['games', <GamesPage key="g" />],
+              ['popups', <PromotionsPage key="p" />],
               ['slots', <SlotsPage key="s" />],
               ['bookings', <BookingsPage key="b" />],
               ['manual-booking', <ManualBooking key="m" />],

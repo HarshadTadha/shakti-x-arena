@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { useSiteData } from '../../lib/SiteData'
+import { zonePrice, zonePriceLabel } from '../../lib/pricing'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { formatINR } from '../../lib/format'
 import { Reveal, SectionHeading, Tilt } from '../ui/Motion'
@@ -84,12 +85,14 @@ export function StatsBand() {
 
 /* ───────── Price calculator ───────── */
 export function PriceCalculator() {
-  const { zones } = useSiteData()
+  const { zones, games } = useSiteData()
   const [zoneId, setZoneId] = useState(zones[0]?.id ?? '')
   const [hours, setHours] = useState(2)
   const [seats, setSeats] = useState(1)
   const zone = zones.find((z) => z.id === zoneId) ?? zones[0]
-  const total = zone ? Number(zone.price_per_hour) * hours * seats : 0
+  const price = zone ? zonePrice(zone, games) : null
+  const rate = price?.min ?? null
+  const total = rate !== null ? rate * hours * seats : 0
 
   const Stepper = ({ label, value, set, min, max, unit }: { label: string; value: number; set: (n: number) => void; min: number; max: number; unit: string }) => (
     <div>
@@ -136,7 +139,7 @@ export function PriceCalculator() {
                 >
                   <ZoneIcon kind={m.kind} size={18} style={{ color: m.accent }} />
                   <span className="flex-1 font-semibold">{z.name}</span>
-                  <span className="text-mute">₹{Number(z.price_per_hour)}</span>
+                  <span className="text-mute">{zonePriceLabel(zonePrice(z, games), '—')}</span>
                 </button>
               )
             })}
@@ -162,7 +165,8 @@ export function PriceCalculator() {
             </motion.p>
           </AnimatePresence>
           <p className="relative mt-2 text-sm text-mute">
-            {zone && `${formatINR(zone.price_per_hour)}/hr × ${hours} hr × ${seats} seat${seats > 1 ? 's' : ''}`}
+            {rate !== null && `${price?.varies ? 'From ' : ''}${formatINR(rate)}/hr × ${hours} hr × ${seats} seat${seats > 1 ? 's' : ''}`}
+            {price?.varies && <span className="block text-[11px]">Some games are priced higher — see the zone page.</span>}
           </p>
           <Link to={zone ? `/book?zone=${zone.id}` : '/book'} className="btn-neon relative mx-auto mt-8">
             <Zap size={16} /> Book this
@@ -286,6 +290,7 @@ function ZoneRow({ zoneId, index, gamesCount }: { zoneId: string; index: number;
   const rot = useTransform(scrollYProgress, [0, 0.5, 1], [index % 2 ? -6 : 6, 0, index % 2 ? 6 : -6])
   const flip = index % 2 === 1
   const zGames = useMemo(() => games.filter((g) => g.zone_id === z.id), [games, z.id])
+  const zp = zonePrice(z, zGames)
 
   return (
     <div ref={ref} className={clsx('grid items-center gap-10 lg:grid-cols-2 lg:gap-16', flip && 'lg:[&>*:first-child]:order-2')}>
@@ -297,7 +302,8 @@ function ZoneRow({ zoneId, index, gamesCount }: { zoneId: string; index: number;
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-transparent" />
           <div className="absolute bottom-5 left-5 flex items-end gap-2">
-            <span className="font-[family-name:var(--font-tech)] text-4xl font-black text-white">₹{Number(z.price_per_hour)}</span>
+            {zp.varies && <span className="mb-1 text-sm text-mute">from</span>}
+            <span className="font-[family-name:var(--font-tech)] text-4xl font-black text-white">{zp.min === null ? '—' : formatINR(zp.min)}</span>
             <span className="mb-1 text-sm text-mute">/ hour</span>
           </div>
           <span className="absolute right-5 top-5 font-[family-name:var(--font-tech)] text-6xl font-black text-white/10">0{index + 1}</span>

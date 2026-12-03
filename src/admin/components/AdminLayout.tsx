@@ -12,6 +12,7 @@ import {
   Ticket,
   X,
   Layers,
+  Megaphone,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -19,6 +20,7 @@ import clsx from 'clsx'
 import { useAuth } from '../AuthContext'
 import { Logo, LogoMark } from '../../components/ui/Logo'
 import { formatDate, istToday } from '../../lib/format'
+import { purgeExpiredPromotionsThrottled } from '../useAdminData'
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -27,6 +29,7 @@ const NAV = [
   { to: '/admin/slots', label: 'Slots', icon: CalendarClock },
   { to: '/admin/zones', label: 'Zones', icon: Layers },
   { to: '/admin/games', label: 'Games', icon: Gamepad2 },
+  { to: '/admin/popups', label: 'Popups', icon: Megaphone },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 
@@ -37,6 +40,10 @@ export function AdminLayout() {
   const location = useLocation()
 
   useEffect(() => setMobileOpen(false), [location.pathname])
+  // Housekeeping: expired popups → delete their images from Storage (keeps the free plan from filling up)
+  useEffect(() => {
+    void purgeExpiredPromotionsThrottled().catch(() => 0)
+  }, [])
   useEffect(() => {
     try {
       localStorage.setItem('sxa-sidebar', collapsed ? '1' : '0')

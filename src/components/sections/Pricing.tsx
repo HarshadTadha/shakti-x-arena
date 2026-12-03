@@ -2,6 +2,8 @@ import { Check, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { useSiteData } from '../../lib/SiteData'
+import { zonePrice } from '../../lib/pricing'
+import { formatINR } from '../../lib/format'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { Reveal, SectionHeading } from '../ui/Motion'
 import { ZoneIcon } from '../ui/Icons'
@@ -32,6 +34,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
             const m = zoneMeta(z)
             const isFeatured = z.id === featured
             const zGames = games.filter((g) => g.zone_id === z.id)
+            const zp = zonePrice(z, zGames)
             return (
               <Reveal key={z.id} delay={i * 0.08} className="h-full">
                 <div
@@ -53,10 +56,11 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
                     <h3 className="font-display text-sm font-bold uppercase leading-tight tracking-wider text-white">{z.name}</h3>
                   </div>
                   <div className="mt-7 flex items-end gap-1">
-                    <span className="font-display text-5xl font-black text-white">₹{Number(z.price_per_hour)}</span>
+                    {zp.varies && <span className="mb-2 text-sm text-mute">from</span>}
+                    <span className="font-display text-5xl font-black text-white">{zp.min === null ? '—' : formatINR(zp.min)}</span>
                     <span className="mb-2 text-sm text-mute">/ hour</span>
                   </div>
-                  <p className="mt-1 text-xs text-mute">per seat</p>
+                  <p className="mt-1 text-xs text-mute">{zp.varies ? 'per seat · price depends on the game' : zp.min === null ? 'ask us for prices' : 'per seat'}</p>
                   <div className="my-6 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
                   <ul className="space-y-2.5 text-sm text-ink/80">
                     {m.perks.map((p) => (

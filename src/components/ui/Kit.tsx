@@ -13,6 +13,7 @@ import { ZoneIcon } from './Icons'
 import type { Game, Zone } from '../../lib/types'
 import { zoneMeta } from '../../lib/zoneMeta'
 import { formatINR } from '../../lib/format'
+import { gameRate } from '../../lib/pricing'
 
 /* ───────── Extruded 3D icon tile ───────── */
 export function Icon3D({ children, color = '#00E5FF', size = 56, className }: { children: ReactNode; color?: string; size?: number; className?: string }) {
@@ -227,7 +228,13 @@ export function GameFlipCard({ game, zone, className }: { game: Game; zone?: Zon
               <div className="mt-auto space-y-2">
                 {zone && (
                   <p className="text-xs text-mute">
-                    {zone.name} · <span className="font-bold text-white">{formatINR(zone.price_per_hour)}</span>/hr
+                    {zone.name}
+                    {gameRate(game, zone) !== null && (
+                      <>
+                        {' '}
+                        · <span className="font-bold text-white">{formatINR(gameRate(game, zone))}</span>/hr
+                      </>
+                    )}
                   </p>
                 )}
                 {gm?.youtube && (

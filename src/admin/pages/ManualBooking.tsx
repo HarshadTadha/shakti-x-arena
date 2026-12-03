@@ -8,6 +8,7 @@ import { useSlotAvailability } from '../../hooks/useSlotAvailability'
 import { DatePicker, SeatStepper, SlotPicker, ZonePicker } from '../../components/booking/Pickers'
 import { Btn, Card, Empty, Field, PageHeader, Spinner, useToast } from '../components/ui'
 import { fetchGames, fetchZones, useLoad } from '../useAdminData'
+import { gameRate, zonePrice } from '../../lib/pricing'
 
 /**
  * Walk-in / phone bookings. Uses the SAME book_slot() database function as the website
@@ -33,13 +34,18 @@ export default function ManualBooking() {
   const games = useMemo(() => (data?.games ?? []).filter((g) => g.zone_id === zoneId), [data, zoneId])
   const liveSlot = slot ? slots.find((s) => s.slot_id === slot.slot_id) : undefined
   const left = liveSlot?.seats_left ?? 0
-  const total = zone && slot ? Number(zone.price_per_hour) * slotHours(slot.start_time, slot.end_time) * seats : 0
+  const game = games.find((g) => g.id === gameId) ?? null
+  const rate = zone ? gameRate(game, zone) : null
+  const needsGame = !!zone && zone.price_per_hour == null
+  const pricesVary = !!zone && zonePrice(zone, games).varies
+  const total = slot && rate !== null ? rate * slotHours(slot.start_time, slot.end_time) * seats : 0
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (!slot || !zone) return toast('err', 'Pick a zone, date and slot first.')
     if (name.trim().length < 2) return toast('err', 'Enter the customer name.')
     if (!isValidIndianMobile(phone)) return toast('err', 'Enter a valid 10-digit mobile number.')
+    if (rate === null) return toast('err', needsGame ? `Choose a game — ${zone.name} is priced per game.` : 'This game has no price set. Set one in Games.')
     setBusy(true)
     const { data: res, error: err } = await supabase.rpc('book_slot', {
       p_slot_id: slot.slot_id,
@@ -102,6 +108,7 @@ export default function ManualBooking() {
           <Card title="1 · Zone">
             <ZonePicker
               zones={data.zones}
+              games={data.games}
               value={zoneId}
               onChange={(id) => {
                 setZoneId(id)
@@ -150,14 +157,18 @@ export default function ManualBooking() {
               <input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </Field>
             {games.length > 0 && (
-              <Field label="Game (optional)">
+              <Field label={needsGame ? 'Game (required — priced per game)' : 'Game (optional)'}>
                 <select className="field" value={gameId} onChange={(e) => setGameId(e.target.value)}>
-                  <option value="">No preference</option>
-                  {games.map((g) => (
-                    <option key={g.id} value={g.id}>
-                      {g.name}
-                    </option>
-                  ))}
+                  <option value="">{needsGame ? 'Choose a game…' : 'No preference'}</option>
+                  {games.map((g) => {
+                    const r = gameRate(g, zone)
+                    return (
+                      <option key={g.id} value={g.id}>
+                        {g.name}
+                        {pricesVary || needsGame ? ` · ${r === null ? 'no price' : `${formatINR(r)}/hr`}` : ''}
+                      </option>
+                    )
+                  })}
                 </select>
               </Field>
             )}
@@ -174,7 +185,7 @@ export default function ManualBooking() {
                 <span className="font-display text-xl font-black text-white">{formatINR(total)}</span>
               </div>
             </div>
-            <Btn type="submit" disabled={!slot || left < 1 || busy} className="!py-3">
+            <Btn type="submit" disabled={!slot || left < 1 || busy || rate === null} className="!py-3">
               {busy && <Loader2 size={16} className="animate-spin" />} Confirm manual booking
             </Btn>
           </form>

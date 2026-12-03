@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
 import { WhatsAppFloat } from './WhatsAppFloat'
+import { PromoPopup } from './PromoPopup'
 import { scrollToTop } from '../lib/scroll'
 import { LogoMark } from './ui/Logo'
 
@@ -49,6 +50,7 @@ export function PublicLayout() {
       )}
       <Footer />
       <WhatsAppFloat />
+      <PromoPopup />
     </div>
   )
 }

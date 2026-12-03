@@ -3,11 +3,12 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YoutubeIcon } from './ui/Icons'
 import { NAV_LINKS } from './Navbar'
 import { useSiteData } from '../lib/SiteData'
+import { zonePrice, zonePriceLabel } from '../lib/pricing'
 import { site, waLink } from '../config/site'
 import { brand } from '../config/media'
 
 export function Footer() {
-  const { contact, socials, zones, hours } = useSiteData()
+  const { contact, socials, zones, games, hours } = useSiteData()
   const year = new Date().getFullYear()
   const igHandle = socials.instagram?.split('/').filter(Boolean).pop() ?? site.instagram
 
@@ -68,7 +69,8 @@ export function Footer() {
             {zones.map((z) => (
               <li key={z.id}>
                 <Link to={`/zones/${z.slug}`} className="transition hover:text-cyan">
-                  {z.name} · ₹{Number(z.price_per_hour)}/hr
+                  {z.name}
+                  {zonePrice(z, games).min !== null && ` · ${zonePriceLabel(zonePrice(z, games))}/hr`}
                 </Link>
               </li>
             ))}

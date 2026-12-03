@@ -63,6 +63,11 @@ export function friendlyError(err: unknown): string {
   if (msg.includes('violates foreign key') && msg.includes('bookings')) return 'This item has bookings attached. Deactivate it instead of deleting.'
   if (msg.includes('duplicate key') && msg.includes('games_zone_id_name')) return 'This game already exists in that zone.'
   if (msg.includes('duplicate key') && msg.includes('zones_slug')) return 'A zone with a similar name already exists.'
+  if (msg.includes('promotions_dates')) return 'Expiry date must be after the start date.'
+  if (msg.includes('promotions_link_url_check')) return 'Link must start with https://, / (a page on this site), tel: or mailto:'
+  if (msg.includes('games_price_check') || msg.includes('price_per_hour_check')) return 'Price must be 0 or more.'
+  if (msg.includes('promotions') && (msg.includes('does not exist') || msg.includes('schema cache'))) return 'The popups table is missing — run supabase/migration.sql again in the Supabase SQL Editor.'
+  if (msg.includes('price_per_hour') && msg.includes('schema cache')) return 'Database needs updating — run supabase/migration.sql again in the Supabase SQL Editor.'
   if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) return 'Network issue — check your internet connection and try again.'
   if (msg.includes('JWT') || msg.includes('permission denied') || e?.code === '42501') return 'You do not have permission to do that. Please sign in again.'
   return msg.replace(/^ERROR:\s*/, '')

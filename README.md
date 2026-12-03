@@ -161,8 +161,9 @@ The site can also live at `https://USERNAME.github.io/REPO/`:
 | **Bookings** | Search by name / phone / email / code; filter by date range, zone, status, source; paginate; confirm / cancel / mark completed; **Export CSV**. |
 | **Manual Booking** | For walk-ins & phone calls. Uses the same `book_slot` function as the website, so online + counter bookings share one seat limit. Admins can also book a slot that is already running. |
 | **Slots** | Day view per zone with booked/available seats. Create, edit, activate/deactivate, delete (only if no bookings). **Bulk create** e.g. hourly 10 AM – 10 PM across a date range. |
-| **Zones** | Create/edit/delete/activate zones, price per hour, sort order, image upload (Supabase Storage). |
-| **Games** | Add/edit/delete games and assign them to zones. Optional artwork upload — use your own images, not official cover art. |
+| **Zones** | Create/edit/delete/activate zones, **optional** default price per hour, sort order, image upload (Supabase Storage). |
+| **Games** | Add/edit/delete games and assign them to zones. The price is auto-filled from the zone; change it to give a game its own price (a "Custom price" badge shows on it). If a zone has no price, every game in it needs one. Optional artwork upload — use your own images, not official cover art. |
+| **Popups** | Posters/banners shown as a popup when someone opens the website: image, title, message, button link, start & **expiry date**, how often (once per visitor / once a day / every visit). Preview before saving. On the expiry date the popup disappears from the site, and its image is deleted from Storage the next time an admin opens the panel. |
 | **Settings** | Phone, WhatsApp, email, address, map search text, opening hours, Instagram/YouTube/Facebook links — shown on the website instantly. |
 
 ---
@@ -177,12 +178,18 @@ The site can also live at `https://USERNAME.github.io/REPO/`:
   rejects inactive/started slots; rejects the same phone booking the same slot twice;
   rejects if seats exceed what's left ("Only 1 seat left for this slot.");
   checks the game belongs to the slot's zone; only admins may use `source = 'manual'`;
-  computes `total_amount = price × hours × seats` on the server and returns the booking code (e.g. `SXA-7F3K9Q`).
+  computes `total_amount = price × hours × seats` on the server (price = the game's own price, else the zone's; if the zone has no price a game must be chosen) and returns the booking code (e.g. `SXA-7F3K9Q`).
 - **Cancelled bookings free their seats**; re-confirming a cancelled booking re-checks capacity.
-- **RLS**: the public can read active zones/games, upcoming active slots and settings — never bookings — and can only create bookings through `book_slot`. Admins have full access. Storage bucket `media`: public read, admin-only write.
+- **RLS**: the public can read active zones/games, upcoming active slots and settings — never bookings — and can only create bookings through `book_slot`. Admins have full access. Storage bucket `media`: public read, admin-only write, images only, max 1 MB per file (the admin panel compresses uploads to ≤ 350 KB, posters ≤ 300 KB). Popups are only readable while they're active and not expired.
 - **Realtime**: every booking/cancellation updates `slots.booked_seats`, which is broadcast to every open booking page, so "seats left" changes live.
 
 Note: bookings don't take online payment (customers pay at the arena), so someone could reserve with a fake number. Watch for that in **Bookings** and cancel anything suspicious; adding OTP or payment later is the long-term fix.
+
+---
+
+### Updating an existing database
+
+After pulling new code, re-run the whole `supabase/migration.sql` in **SQL Editor**. It is safe to re-run: it adds new columns/tables (per-game prices, popups, storage limits) without touching your data.
 
 ---
 

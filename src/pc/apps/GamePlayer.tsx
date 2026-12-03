@@ -8,6 +8,7 @@ import { GameBanner, GameLogo } from '../../components/ui/GameImage'
 import { YouTubeEmbed } from '../../components/ui/Trailer'
 import { gameMedia } from '../../config/gameMedia'
 import { formatINR } from '../../lib/format'
+import { gameRate } from '../../lib/pricing'
 import { LogoMark } from '../../components/ui/Logo'
 
 const TIPS = [
@@ -187,7 +188,8 @@ export function GamePlayer({ winId, gameId }: { winId: string; gameId: string })
                           {game.zone && (
                             <>
                               {' '}
-                              in the <b className="text-white">{game.zone.name}</b> — {formatINR(game.zone.price_per_hour)}/hour
+                              in the <b className="text-white">{game.zone.name}</b>
+                              {gameRate(game, game.zone) !== null && ` — ${formatINR(gameRate(game, game.zone))}/hour`}
                             </>
                           )}
                           .

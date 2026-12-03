@@ -30,7 +30,7 @@ create table if not exists public.zones (
   slug           text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   name           text not null check (char_length(btrim(name)) between 2 and 60),
   description    text,
-  price_per_hour numeric(10,2) not null check (price_per_hour >= 0),
+  price_per_hour numeric(10,2) check (price_per_hour is null or price_per_hour >= 0),  -- optional default for the zone's games
   image_url      text,
   active         boolean not null default true,
   sort_order     integer not null default 0,
@@ -48,6 +48,36 @@ create table if not exists public.games (
   unique (zone_id, name)
 );
 create index if not exists games_zone_idx on public.games(zone_id);
+
+-- ── Upgrade (v2): per-game pricing ──
+-- Zone price is now OPTIONAL. A game may override it; NULL on a game means "use the zone's price".
+alter table public.zones alter column price_per_hour drop not null;
+alter table public.games add column if not exists price_per_hour numeric(10,2);
+do $$
+begin
+  alter table public.games add constraint games_price_check check (price_per_hour is null or price_per_hour >= 0);
+exception when duplicate_object then null;
+end $$;
+
+-- ── Popup banners / posters shown when a visitor opens the website ──
+create table if not exists public.promotions (
+  id          uuid primary key default gen_random_uuid(),
+  title       text not null check (char_length(btrim(title)) between 2 and 80),
+  show_title  boolean not null default true,
+  content     text check (content is null or char_length(content) <= 600),
+  image_url   text,
+  link_url    text check (link_url is null or link_url ~* '^(https?://|/|tel:|mailto:)'),
+  link_label  text check (link_label is null or char_length(link_label) <= 30),
+  starts_at   timestamptz not null default now(),
+  expires_at  timestamptz not null,
+  frequency   text not null default 'once' check (frequency in ('once','daily','every_visit')),
+  active      boolean not null default true,
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  constraint promotions_dates check (expires_at > starts_at)
+);
+create index if not exists promotions_expires_idx on public.promotions(expires_at);
 
 create table if not exists public.slots (
   id           uuid primary key default gen_random_uuid(),
@@ -224,6 +254,10 @@ drop trigger if exists settings_touch on public.settings;
 create trigger settings_touch before update on public.settings
   for each row execute function public.trg_touch_updated_at();
 
+drop trigger if exists promotions_touch on public.promotions;
+create trigger promotions_touch before update on public.promotions
+  for each row execute function public.trg_touch_updated_at();
+
 -- ─────────────────────── Availability view & function ───────────────────────
 
 create or replace view public.slots_with_availability
@@ -278,6 +312,8 @@ declare
   v_slot  public.slots%rowtype;
   v_zone  public.zones%rowtype;
   v_game  text;
+  v_game_price numeric(10,2);
+  v_rate  numeric(10,2);
   v_name  text  := btrim(coalesce(p_name, ''));
   v_phone text  := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
   v_email text  := nullif(lower(btrim(coalesce(p_email, ''))), '');
@@ -331,11 +367,20 @@ begin
   end if;
 
   if p_game_id is not null then
-    select name into v_game from public.games
+    select name, price_per_hour into v_game, v_game_price from public.games
       where id = p_game_id and zone_id = v_slot.zone_id and (active or p_source = 'manual');
     if not found then
       raise exception 'The selected game is not available in %.', v_zone.name using errcode = '22023';
     end if;
+  end if;
+
+  -- game price overrides the zone price; a zone without a price needs a game to be chosen
+  v_rate := coalesce(v_game_price, v_zone.price_per_hour);
+  if v_rate is null then
+    if p_game_id is null then
+      raise exception 'Please choose a game — prices in % depend on the game.', v_zone.name using errcode = '22023';
+    end if;
+    raise exception 'No price is set for % yet. Please contact the arena.', v_game using errcode = '22023';
   end if;
 
   if exists (
@@ -356,7 +401,7 @@ begin
 
   -- ── price is computed here, never trusted from the client ──
   v_hours := extract(epoch from (v_slot.end_time - v_slot.start_time)) / 3600.0;
-  v_total := round(v_zone.price_per_hour * v_hours * p_seats, 2);
+  v_total := round(v_rate * v_hours * p_seats, 2);
 
   insert into public.bookings (slot_id, game_id, customer_name, phone, email, seats, total_amount, source, status)
   values (p_slot_id, p_game_id, v_name, v_phone, v_email, p_seats, v_total, p_source, 'confirmed')
@@ -368,6 +413,7 @@ begin
     'seats',        p_seats,
     'zone_name',    v_zone.name,
     'game_name',    v_game,
+    'price_per_hour', v_rate,
     'slot_date',    v_slot.slot_date,
     'start_time',   v_slot.start_time,
     'end_time',     v_slot.end_time
@@ -437,6 +483,7 @@ alter table public.games    enable row level security;
 alter table public.slots    enable row level security;
 alter table public.bookings enable row level security;
 alter table public.settings enable row level security;
+alter table public.promotions enable row level security;
 
 -- admins: a signed-in user may see only their own row; rows are added via SQL editor only
 drop policy if exists admins_self_read on public.admins;
@@ -486,9 +533,20 @@ drop policy if exists settings_admin_all on public.settings;
 create policy settings_admin_all on public.settings
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- promotions: the public sees only live popups (active, started, not expired); admins see everything
+drop policy if exists promotions_public_read on public.promotions;
+create policy promotions_public_read on public.promotions
+  for select to anon, authenticated using (
+    public.is_admin()
+    or (active and starts_at <= now() and expires_at > now())
+  );
+drop policy if exists promotions_admin_all on public.promotions;
+create policy promotions_admin_all on public.promotions
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
 -- Defence in depth on top of RLS
 revoke all on public.bookings from anon;
-revoke insert, update, delete on public.zones, public.games, public.slots, public.settings, public.admins from anon;
+revoke insert, update, delete on public.zones, public.games, public.slots, public.settings, public.admins, public.promotions from anon;
 
 -- Function privileges
 revoke execute on function public.book_slot(uuid, uuid, text, text, text, integer, text) from public;
@@ -518,9 +576,14 @@ begin
 end $$;
 
 -- ───────────────────────────── Storage ─────────────────────────────
-insert into storage.buckets (id, name, public)
-values ('media', 'media', true)
-on conflict (id) do update set public = true;
+-- Free plan = 1 GB of file storage. The admin panel compresses every image to a few hundred KB
+-- before upload; this server-side cap (1 MB per file, images only) is the safety net.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 1048576, array['image/webp','image/jpeg','image/png','image/avif'])
+on conflict (id) do update set
+  public = true,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "media public read"   on storage.objects;
 create policy "media public read" on storage.objects

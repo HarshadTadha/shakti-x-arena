@@ -4,8 +4,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, ChevronRight, Clock, Loader2, Zap } from 'lucide-react'
 import clsx from 'clsx'
 import { useSiteData } from '../lib/SiteData'
+import { zonePrice, zonePriceLabel } from '../lib/pricing'
 import { zoneMeta } from '../lib/zoneMeta'
-import { formatINR, formatTime, istToday } from '../lib/format'
+import { formatTime, istToday } from '../lib/format'
 import { useSlotAvailability } from '../hooks/useSlotAvailability'
 import { SmartImage } from '../components/ui/SmartImage'
 import { ZoneIcon } from '../components/ui/Icons'
@@ -80,8 +81,8 @@ export default function ZoneDetail() {
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-8 flex flex-wrap items-center gap-4">
             <div className="glass-soft px-5 py-3">
-              <span className="font-[family-name:var(--font-tech)] text-3xl font-black text-white">{formatINR(zone.price_per_hour)}</span>
-              <span className="ml-1 text-sm text-mute">/ hour · per seat</span>
+              <span className="font-[family-name:var(--font-tech)] text-3xl font-black text-white">{zonePriceLabel(zonePrice(zone, zGames), '—')}</span>
+              <span className="ml-1 text-sm text-mute">/ hour · per seat{zonePrice(zone, zGames).varies ? ' · depends on game' : ''}</span>
             </div>
             <Link to={`/book?zone=${zone.id}`} className="btn-neon">
               <Zap size={16} /> Book this zone
@@ -184,7 +185,10 @@ export default function ZoneDetail() {
                     <div className="absolute inset-x-0 bottom-0 p-6">
                       <ZoneIcon kind={om.kind} size={24} style={{ color: om.accent }} />
                       <h3 className="mt-2 font-display text-xl font-black uppercase text-white">{z.name}</h3>
-                      <p className="text-sm text-mute">{formatINR(z.price_per_hour)}/hr · <span className="text-cyan">Explore →</span></p>
+                      <p className="text-sm text-mute">
+                        {zonePrice(z, games).min !== null && `${zonePriceLabel(zonePrice(z, games))}/hr · `}
+                        <span className="text-cyan">Explore →</span>
+                      </p>
                     </div>
                   </Link>
                 </Tilt>
